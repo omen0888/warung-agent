@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "warung_agent",
+        "warung_assistant"
+      ],
+      "front_man": "warung_assistant",
+      "network": "warung_agent",
+      "url": "warung_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

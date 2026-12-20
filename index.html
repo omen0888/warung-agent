@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarungAgent — Toko UMKM dengan Jaringan Agen Terbuka</title>
+<meta name="description" content="Open agentic website for an Indonesian small shop: catalog, negotiation and checkout agents run in your browser, negotiate against a seller mandate enforced in site code, and can be called by other agent websites.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="demo.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open Agentic Web · MVP Profile 0.3</p>
+  <h1>🧥 WarungAgent</h1>
+  <p class="tagline">Toko jaket UMKM Wonosobo yang bisa <strong>diajak nego oleh agen</strong> — bukan cuma dibaca manusia.
+  Agen katalog, agen nego, dan agen checkout berjalan di browser Anda, menawar melawan mandat penjual yang ditegakkan kode situs,
+  dan jaringan agennya bisa dipanggil website agen lain.</p>
+  <p class="links">
+    <a href="agent-manifest.json">agent-manifest.json</a> ·
+    <a href="warung_agent.network.json">warung_agent.network.json</a> ·
+    <a href="agent-network.json">agent-network.json</a> ·
+    <a href="links.json">links.json</a> ·
+    <a href="runtime.js">runtime.js</a>
+  </p>
+</header>
+
+<main>
+  <section aria-labelledby="katalog-heading">
+    <h2 id="katalog-heading">Katalog</h2>
+    <div id="catalog" class="grid"></div>
+    <h3>Keranjang</h3>
+    <pre id="cart-lines">Keranjang kosong.</pre>
+    <p id="last-order"></p>
+    <p id="contact">WarungAgent, Wonosobo, Jawa Tengah · Buka setiap hari 08:00–21:00 WIB · Checkout di halaman ini demo: tidak ada pembayaran, tidak ada pengiriman.</p>
+  </section>
+
+  <section class="demo" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">▶ Demo nego tanpa API key</h2>
+    <p>Satu klik menjalankan jaringan agen yang sama secara deterministik: agen depan mendelegasikan ke agen katalog,
+    agen nego menawar (ditolak/dicounter/diterima oleh mandat penjual di kode situs), agen checkout mengisi keranjang asli di atas.</p>
+    <button id="demo-run" type="button">Jalankan nego 3× Jaket Parka</button>
+    <label>Nama pembeli <input id="demo-name" value="Pembeli Demo" maxlength="80"></label>
+    <button id="demo-order" type="button">Checkout demo</button>
+    <pre id="demo-trace" aria-live="polite">Trace agen-ke-agen akan muncul di sini.</pre>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask WarungAgent (BYOK)</h2>
+    <p>Asisten resmi jaringan agen: cek katalog, nego harga, isi keranjang, buat pesanan demo — memakai kunci LLM Anda sendiri, jadi toko tidak membayar panggilan model.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. Your key stays in your browser and is sent only to your chosen provider.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page and the zero-key demo above.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-heading">
+    <h2 id="how-heading">Cara kerja untuk website agen lain</h2>
+    <ol>
+      <li>Baca <a href="agent-manifest.json">agent-manifest.json</a> — jaringan <code>warung_agent</code>, agen depan <code>warung_assistant</code>.</li>
+      <li>Panggil URL jaringan ini: folder situs + <code>/warung_agent</code>. Runtime Anda memuat definisi JSON publik dan menjalankannya di browser pengunjung, dengan kunci pengunjung.</li>
+      <li>Agen kami hanya mendapat aksi baca katalog yang dibagikan bridge; harga nego tetap ditegakkan mandat penjual di kode situs ini.</li>
+    </ol>
+  </section>
+</main>
+<footer><p>WarungAgent — prototipe open-source untuk Open Agentic Web Challenge. Runtime browser: nsDeploy (Apache-2.0), tidak diubah.</p></footer>
+</body>
+</html>
